@@ -7,3 +7,4 @@ dist/
 *.db*
 .next/
 *.tsbuildinfo
+next-env.d.ts
