@@ -1,4 +1,5 @@
 "use client";
+import { subtotal, adjust } from "../src/domain/basket";
 import { useState } from "react";
 import { products } from "./products";
 const brl = (v: number) =>
@@ -6,9 +7,8 @@ const brl = (v: number) =>
 export default function Shop() {
   const [cart, set] = useState(products.map(() => 0)),
     [message, show] = useState("");
-  const amount = cart.reduce((s, n, i) => s + products[i].price * n, 0);
-  const change = (i: number, d: number) =>
-    set(cart.map((n, k) => (k === i ? Math.min(10, Math.max(0, n + d)) : n)));
+  const amount = subtotal(cart, products);
+  const change = (i: number, d: number) => set(adjust(cart, i, d));
   return (
     <>
       <h1>Camisetas</h1>
