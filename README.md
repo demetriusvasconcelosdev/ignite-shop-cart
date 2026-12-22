@@ -15,3 +15,17 @@ The basket domain enforces quantity bounds and computes totals. The API validate
 ## Verification
 
 Run `npm run build`.
+
+<!-- fluxo -->
+## Fluxo da aplicação
+
+Adicione duas camisetas Orbit a R$ 99,00 cada. O total passa a R$ 198,00. A demonstração termina antes da abertura da sessão de pagamento no Stripe.
+
+**1. Catálogo e carrinho vazio**
+
+![Catálogo e carrinho vazio](docs/fluxo/1.png)
+
+**2. Carrinho com duas camisetas**
+
+![Carrinho com duas camisetas](docs/fluxo/2.png)
+<!-- /fluxo -->
