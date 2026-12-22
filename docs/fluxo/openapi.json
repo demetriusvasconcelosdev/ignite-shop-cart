@@ -1,0 +1,34 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Checkout de camisetas",
+    "version": "1.0.0",
+    "description": "Cada posição do carrinho representa a quantidade de um produto do catálogo, na ordem Orbit, Prisma e Neblina. Os preços são definidos pelo servidor."
+  },
+  "servers": [{"url":"http://127.0.0.1:3000"}],
+  "paths": {
+    "/api/checkout": {
+      "post": {
+        "summary": "Iniciar sessão de pagamento em modo de teste",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type":"array", "minItems":3, "maxItems":3,
+                "items":{"type":"integer","minimum":0,"maximum":10},
+                "not":{"enum":[[0,0,0]]}
+              },
+              "example":[2,0,0]
+            }
+          }
+        },
+        "responses": {
+          "200":{"description":"Sessão criada pelo Stripe","content":{"application/json":{"schema":{"type":"object","properties":{"url":{"type":"string","format":"uri"}}}}}},
+          "400":{"description":"Carrinho vazio ou quantidades inválidas"},
+          "503":{"description":"Chave de teste ausente ou incompatível"}
+        }
+      }
+    }
+  }
+}

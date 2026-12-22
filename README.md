@@ -19,13 +19,27 @@ Run `npm run build`.
 <!-- fluxo -->
 ## Fluxo da aplicação
 
-Adicione duas camisetas Orbit a R$ 99,00 cada. O total passa a R$ 198,00. A demonstração termina antes da abertura da sessão de pagamento no Stripe.
+Adicione duas camisetas Orbit a R$ 99,00 cada e confira o total de R$ 198,00. Ao finalizar sem uma chave de teste do Stripe, a API local retornou 503. A tela manteve o carrinho e mostrou o aviso de configuração.
 
-**1. Catálogo e carrinho vazio**
+**1. Catálogo**
 
-![Catálogo e carrinho vazio](docs/fluxo/1.png)
+![Catálogo](docs/fluxo/1.png)
 
 **2. Carrinho com duas camisetas**
 
 ![Carrinho com duas camisetas](docs/fluxo/2.png)
+
+**3. Aviso ao tentar finalizar a compra**
+
+![Aviso ao tentar finalizar a compra](docs/fluxo/3.png)
+
+### Regras do checkout
+
+- `POST /api/checkout` verifica primeiro se a chave começa com `sk_test_`. Uma chave ausente ou incompatível resulta em 503 antes da validação do carrinho.
+- O corpo contém uma quantidade inteira entre 0 e 10 para cada item do catálogo. A ordem é Orbit, Prisma e Neblina. Com chave de teste configurada, um carrinho vazio ou inválido retorna 400.
+- O servidor consulta os preços do catálogo em centavos de real, exclui os itens com quantidade zero e solicita uma sessão de pagamento. O cliente recebe a URL de redirecionamento. A criação de uma sessão no Stripe não foi exercitada.
+
+O [contrato OpenAPI](docs/fluxo/openapi.json) descreve a rota e as respostas previstas. A imagem mostra o exemplo no Swagger UI.
+
+![Operação de checkout e respostas HTTP no Swagger UI](docs/fluxo/4.png)
 <!-- /fluxo -->
